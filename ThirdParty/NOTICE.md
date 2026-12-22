@@ -25,7 +25,8 @@ ICC-Lizenzbedingungen laut https://registry.color.org/profile-library/#license:
 
 - Die unveränderte unsichtbare PDF-Schrift `tesseract/pdf.ttf` stammt aus https://github.com/tesseract-ocr/tesseract/blob/5.5.0/tessdata/pdf.ttf und wird als RCDATA eingebettet. Lizenz: Apache-2.0, siehe [tesseract/LICENSE](tesseract/LICENSE).
 - OCR wird durch einen separaten lokalen Tesseract-4/5-Prozess ausgeführt. Tesseract steht unter Apache-2.0: https://github.com/tesseract-ocr/tesseract .
-- Lokal vorbereitet ist der Windows-Build aus https://github.com/tesseract-ocr/tesseract/releases/download/5.5.3/tesseract-ocr-w64-setup-5.5.3.20260724.exe unter `artifacts\tools\tesseract`; er ist nicht als Quellbestandteil eingecheckt. Bei portabler Bereitstellung werden die DLLs, Sprachdaten und mitgelieferten `doc`-Lizenz-/Herkunftsdokumente unverändert mitkopiert. Für die abhängigen Bibliotheken gelten deren jeweilige Lizenzen.
+- Lokal vorbereitet ist der Windows-Build aus https://github.com/tesseract-ocr/tesseract/releases/download/5.5.3/tesseract-ocr-w64-setup-5.5.3.20260724.exe unter `artifacts\tools\tesseract`; er ist nicht als Quellbestandteil eingecheckt. Der Build kopiert ihn nach `artifacts\Release\x64\tesseract`.
+- Das Setup-Programm (`Installer\Scanner.iss`) übernimmt daraus Tesseract 5.5.3 (`tesseract.exe`), die 33 für diese Laufzeit benötigten DLLs der Abhängigkeitskette, die Sprachdaten sowie die Dokumente unter `doc` (LICENSE, AUTHORS, README) unverändert nach `{app}\tesseract`. Trainings- und Testwerkzeuge werden nicht mitgeliefert. Für die abhängigen Bibliotheken gelten deren jeweilige Lizenzen; deren Lizenztexte sind nicht als Einzeldateien beigelegt.
 - Deutsche und englische Sprachdaten: https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0 , Dateien `deu.traineddata` und `eng.traineddata`, Apache-2.0. Das Programm lädt zur Laufzeit keine Modelle aus dem Netz.
 
 ## Nur lokale Testwerkzeuge, nicht Bestandteil der Anwendung

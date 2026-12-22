@@ -66,7 +66,7 @@ static std::filesystem::path HelpFilePath() {
 }
 static INT_PTR CALLBACK AboutProc(HWND dialog, UINT message, WPARAM wParam, LPARAM lParam) {
 	if (message == WM_INITDIALOG) {
-		SetDlgItemTextW(dialog, 1001, L"Herzlichen Dank an Grewe Computertechnik für die ursprüngliche Idee des Scanner-Interface.\r\n\r\nNach Grewes Ausscheiden wurde die Anwendung von MASU mit Unterstützung von GitHub Copilot Chat neu umgesetzt.\r\n\r\nDie Anwendung ist frei verfügbar; der Quellcode ist auf GitHub als Open Source bereitgestellt.");
+		SetDlgItemTextW(dialog, 1001, L"Herzlichen Dank an Grewe Computertechnik für die ursprüngliche Idee des Scanner-Interface.\r\n\r\nNach Grewes Ausscheiden wurde die Anwendung von MASU mit Unterstützung von GitHub Copilot Chat neu umgesetzt.\r\n\r\nDie Anwendung ist frei verfügbar; der Quellcode ist auf GitHub als Open Source bereitgestellt.\r\n\r\nFreeware: Infos an masu_software@kabelmail.de");
 		return TRUE;
 	}
 	if (message == WM_CTLCOLORSTATIC && reinterpret_cast<HWND>(lParam) == GetDlgItem(dialog, 1001)) { SetTextColor(reinterpret_cast<HDC>(wParam), RGB(0, 0, 0)); SetBkColor(reinterpret_cast<HDC>(wParam), RGB(255, 255, 255)); return reinterpret_cast<INT_PTR>(GetStockObject(WHITE_BRUSH)); }
@@ -2110,7 +2110,7 @@ int RunApplication(HINSTANCE hInstance, int show, const std::vector<std::wstring
 			UINT_PTR timer = SetTimer(window, 901, 100, HelpSmokeTimer); if (timer) { SendMessageW(window, WM_COMMAND, Help, 0); KillTimer(window, timer); } RemovePropW(window, L"HelpSmoke");
 			test(timer && helpSmoke.opened && helpSmoke.search && helpSmoke.topic, L"Help menu opens internal viewer with working search and topic selection");
 			HWND about = CreateDialogParamW(instance, MAKEINTRESOURCEW(IDD_ABOUTBOX), window, AboutProc, 0); wchar_t aboutText[1024]{}; if (about) GetDlgItemTextW(about, 1001, aboutText, 1024); std::wstring thanks = aboutText;
-			const std::wstring expectedThanks = L"Herzlichen Dank an Grewe Computertechnik für die ursprüngliche Idee des Scanner-Interface.\r\n\r\nNach Grewes Ausscheiden wurde die Anwendung von MASU mit Unterstützung von GitHub Copilot Chat neu umgesetzt.\r\n\r\nDie Anwendung ist frei verfügbar; der Quellcode ist auf GitHub als Open Source bereitgestellt.";
+			const std::wstring expectedThanks = L"Many thanks to Grewe Computertechnik for the original idea of the Scanner-Interface.\r\n\r\nAfter Grewe's departure, the application was reimplemented by MASU with the support of GitHub Copilot Chat.\r\n\r\nThe application is freely available; the source code is provided as open source on GitHub.\r\n\r\nFreeware: Information to masu_software@kabelmail.de";
 			test(about && IsWindowEnabled(GetDlgItem(about, IDOK)) && !IsWindowEnabled(GetDlgItem(about, 1001)) && thanks == expectedThanks, L"Info dialog has exact requested text disabled and OK enabled"); if (about) DestroyWindow(about);
 			HMENU editMenu = GetSubMenu(menu, 1); test(GetMenuState(editMenu, Backs, MF_BYCOMMAND) == static_cast<UINT>(-1) && GetMenuState(editMenu, Reverse, MF_BYCOMMAND) != static_cast<UINT>(-1) && GetMenuState(editMenu, SelectAll, MF_BYCOMMAND) != static_cast<UINT>(-1), L"Edit menu omits back-page sorting but retains reverse and select all");
 			HMENU extra = GetSubMenu(menu, 3), scannerMenu = GetSubMenu(extra, 1); SendMessageW(window, WM_INITMENUPOPUP, reinterpret_cast<WPARAM>(scannerMenu), 0);

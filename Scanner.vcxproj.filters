@@ -274,7 +274,6 @@
     <None Include="Logs\*.log" />
     <None Include="Logs\*.log" />
     <None Include="Logs\*.log" />
-    <None Include="Logs\*.log" />
     <None Include="Hilfe.html" />
     <None Include="Logs\build-auto-duplex-release.log" />
     <None Include="Logs\build-auto-paper-source-release.log" />
@@ -1957,5 +1956,6 @@
     <None Include="Logs\validate-export-images.log" />
     <None Include="Logs\validate-export-pdfa.log" />
     <None Include="Logs\validate-final-hardware.log" />
+    <None Include="Installer\Scanner.iss" />
   </ItemGroup>
 </Project>

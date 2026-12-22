@@ -164,6 +164,7 @@
     <None Include="Docs\KONZEPT.md" />
     <None Include="Docs\UMSETZUNGSSTAND.md" />
     <None Include="Hilfe.html" />
+    <None Include="Installer\Scanner.iss" />
     <None Include="Scripts\Build.ps1" />
     <None Include="Scripts\Extract-OriginalAssets.ps1" />
     <None Include="Scripts\Extract-ToolbarReference.ps1" />
